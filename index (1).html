@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banjara Samaj - Gor Banjara Community Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --royal-red: #8B0000;
+            --crimson: #B22222;
+            --gold: #D4AF37;
+            --bright-gold: #FFD700;
+            --royal-blue: #0F2C59;
+            --cream: #FDFBF7;
+        }
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--cream);
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+        /* Traditional Banjara Mirror-Work & Embroidery Pattern */
+        .banjara-border {
+            background-image: repeating-linear-gradient(
+                45deg,
+                #8B0000 0px,
+                #8B0000 10px,
+                #D4AF37 10px,
+                #D4AF37 15px,
+                #0F2C59 15px,
+                #0F2C59 25px,
+                #FFD700 25px,
+                #FFD700 30px
+            );
+            height: 8px;
+        }
+        .mirror-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ffffff 20%, #e0f2fe 60%, #94a3b8 100%);
+            border: 1.5px solid #D4AF37;
+            transform: rotate(45deg);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+        }
+        /* 3D Card Styling */
+        .card-3d {
+            transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            box-shadow: 0 12px 24px -6px rgba(15, 44, 89, 0.15), 0 4px 10px -2px rgba(139, 0, 0, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-3d::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #8B0000, #FFD700, #0F2C59, #FFD700, #8B0000);
+        }
+        .card-3d:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 22px 35px -8px rgba(139, 0, 0, 0.25), 0 8px 16px -4px rgba(212, 175, 55, 0.35);
+            border-color: #D4AF37;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #5c0000 0%, #8B0000 45%, #0F2C59 100%);
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #F59E0B 100%);
+            color: #1a0f00;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+            transition: all 0.25s ease;
+        }
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 215, 0, 0.6);
+        }
+        .lang-btn.active {
+            background-color: #FFD700;
+            color: #5c0000;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Embroidery Strip -->
+    <div class="banjara-border"></div>
+
+    <!-- Header & 4-Language Switcher -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-md border-b border-amber-200">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl hero-gradient flex items-center justify-center text-amber-300 text-2xl shadow-lg border-2 border-amber-400">
+                    <i class="fa-solid fa-dharmachakra"></i>
+                </div>
+                <div>
+                    <h1 id="brand-title" class="text-xl md:text-2xl font-extrabold text-[#8B0000] leading-tight">बंजारा समाज</h1>
+                    <p id="brand-sub" class="text-xs font-semibold text-[#0F2C59] tracking-wide">Banjara Samaj - Gor Banjara Community</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 font-semibold text-sm text-gray-700">
+                <a href="#home" id="nav-home" class="hover:text-[#8B0000] transition">तांडा / होम</a>
+                <a href="#sections" id="nav-explore" class="hover:text-[#8B0000] transition">विभाग</a>
+                <a href="#events" id="nav-events" class="hover:text-[#8B0000] transition">महामेळावा</a>
+                <a href="#directory" id="nav-dir" class="hover:text-[#8B0000] transition">जिला निर्देशिका</a>
+            </nav>
+
+            <!-- 4-Language Switcher -->
+            <div class="flex items-center bg-[#0F2C59] p-1 rounded-xl shadow-inner gap-1">
+                <button onclick="setLanguage('banjara')" id="btn-banjara" class="lang-btn active px-2.5 py-1 rounded-lg text-xs text-white transition">बंजारा</button>
+                <button onclick="setLanguage('hindi')" id="btn-hindi" class="lang-btn px-2.5 py-1 rounded-lg text-xs text-white transition">हिंदी</button>
+                <button onclick="setLanguage('marathi')" id="btn-marathi" class="lang-btn px-2.5 py-1 rounded-lg text-xs text-white transition">मराठी</button>
+                <button onclick="setLanguage('english')" id="btn-english" class="lang-btn px-2.5 py-1 rounded-lg text-xs text-white transition">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-14 md:py-20 px-4 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 bg-white/15 border border-amber-300/50 px-4 py-1.5 rounded-full text-amber-200 text-xs md:text-sm font-semibold mb-5">
+                <span class="mirror-dot"></span>
+                <span id="hero-badge">जय सेवालाल • गोर बंजारा विरासत व एकता मंच</span>
+                <span class="mirror-dot"></span>
+            </div>
+            <h2 id="hero-title" class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight text-amber-300 drop-shadow">
+                बंजारा समाज डिजिटल पोर्टल
+            </h2>
+            <p id="hero-desc" class="max-w-2xl mx-auto text-base md:text-lg text-gray-100 mb-8 leading-relaxed">
+                संस्कृति, इतिहास, शिक्षा, रोजगार और सामाजिक एकता का संगम। हर तांडे को डिजिटल रूप से जोड़ने का एक प्रयास।
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#sections" id="hero-cta1" class="gold-btn px-7 py-3.5 rounded-xl text-sm md:text-base inline-flex items-center gap-2">
+                    <i class="fa-solid fa-compass"></i> <span>समाज विभाग देखें</span>
+                </a>
+                <button onclick="openModal('matrimony')" id="hero-cta2" class="bg-white/15 hover:bg-white/25 border-2 border-amber-300 text-white font-bold px-7 py-3.5 rounded-xl text-sm md:text-base transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-heart"></i> <span>वधू-वर परिचय पंजीकरण</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="banjara-border"></div>
+
+    <!-- 6 Core 3D Cards Section -->
+    <section id="sections" class="max-w-7xl mx-auto px-4 py-14">
+        <div class="text-center mb-12">
+            <h3 id="sec-heading" class="text-2xl md:text-4xl font-extrabold text-[#8B0000]">हमारे प्रमुख सामाजिक स्तंभ</h3>
+            <p id="sec-sub" class="text-gray-600 mt-2 text-sm md:text-base">विस्तृत जानकारी और पंजीकरण के लिए किसी भी कार्ड पर क्लिक करें</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Card 1: History -->
+            <div class="card-3d bg-white rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-red-100 text-[#8B0000] flex items-center justify-center text-2xl mb-4 border border-red-200">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h4 id="c1-title" class="text-xl font-bold text-[#0F2C59] mb-2">1. इतिहास और विरासत</h4>
+                    <p id="c1-desc" class="text-gray-600 text-sm leading-relaxed mb-5">संत सेवालाल महाराज की शिक्षाएं, लक्खी शाह बंजारा का योगदान और तीर्थक्षेत्र पोहरादेवी का गौरवशाली इतिहास।</p>
+                </div>
+                <button onclick="openModal('history')" class="explore-btn w-full py-2.5 rounded-xl bg-[#8B0000] hover:bg-red-800 text-white font-semibold text-sm transition">
+                    विस्तार से देखें →
+                </button>
+            </div>
+
+            <!-- Card 2: Culture & Gorboli -->
+            <div class="card-3d bg-white rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mb-4 border border-amber-300">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <h4 id="c2-title" class="text-xl font-bold text-[#0F2C59] mb-2">2. संस्कृति और गोरबोली</h4>
+                    <p id="c2-desc" class="text-gray-600 text-sm leading-relaxed mb-5">पारंपरिक पोशाक (फेटिया-कांचली), तीज पर्व, लेंगी गीत, नृत्य और गोरबोली भाषा साहित्य का संरक्षण।</p>
+                </div>
+                <button onclick="openModal('culture')" class="explore-btn w-full py-2.5 rounded-xl bg-[#8B0000] hover:bg-red-800 text-white font-semibold text-sm transition">
+                    विस्तार से देखें →
+                </button>
+            </div>
+
+            <!-- Card 3: Education & Career -->
+            <div class="card-3d bg-white rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-blue-100 text-[#0F2C59] flex items-center justify-center text-2xl mb-4 border border-blue-200">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h4 id="c3-title" class="text-xl font-bold text-[#0F2C59] mb-2">3. शिक्षा और करियर</h4>
+                    <p id="c3-desc" class="text-gray-600 text-sm leading-relaxed mb-5">MahaDBT व NSP छात्रवृत्ति मार्गदर्शन, MPSC/UPSC स्पर्धा परीक्षा तैयारी और प्रवेश सहायता।</p>
+                </div>
+                <button onclick="openModal('education')" class="explore-btn w-full py-2.5 rounded-xl bg-[#8B0000] hover:bg-red-800 text-white font-semibold text-sm transition">
+                    विस्तार से देखें →
+                </button>
+            </div>
+
+            <!-- Card 4: Community Organization -->
+            <div class="card-3d bg-white rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl mb-4 border border-emerald-200">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h4 id="c4-title" class="text-xl font-bold text-[#0F2C59] mb-2">4. समाज संगठन व तांडा</h4>
+                    <p id="c4-desc" class="text-gray-600 text-sm leading-relaxed mb-5">तांडा नायक व्यवस्था, जिला स्तरीय समन्वयक और सामाजिक एकता के लिए कार्यरत संगठन।</p>
+                </div>
+                <a href="#directory" class="explore-btn block text-center w-full py-2.5 rounded-xl bg-[#0F2C59] hover:bg-blue-900 text-white font-semibold text-sm transition">
+                    निर्देशिका देखें ↓
+                </a>
+            </div>
+
+            <!-- Card 5: Matrimony -->
+            <div class="card-3d bg-white rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-800 flex items-center justify-center text-2xl mb-4 border border-pink-200">
+                        <i class="fa-solid fa-ring"></i>
+                    </div>
+                    <h4 id="c5-title" class="text-xl font-bold text-[#0F2C59] mb-2">5. वधू-वर परिचय मंच</h4>
+                    <p id="c5-desc" class="text-gray-600 text-sm leading-relaxed mb-5">बंजारा परिवारों के लिए गोत्र (राठौड़, चव्हाण, पवार, जाधव आदि) आधारित सुरक्षित परिचय पंजीकरण।</p>
+                </div>
+                <button onclick="openModal('matrimony')" class="explore-btn w-full py-2.5 rounded-xl bg-[#8B0000] hover:bg-red-800 text-white font-semibold text-sm transition">
+                    पंजीकरण करें →
+                </button>
+            </div>
+
+            <!-- Card 6: Social Welfare -->
+            <div class="card-3d bg-white rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-800 flex items-center justify-center text-2xl mb-4 border border-purple-200">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h4 id="c6-title" class="text-xl font-bold text-[#0F2C59] mb-2">6. सेवाभावी उपक्रम</h4>
+                    <p id="c6-desc" class="text-gray-600 text-sm leading-relaxed mb-5">आर एन बहुउद्देशीय सेवाभावी संस्था मुखेड व अन्य सामाजिक ट्रस्टों द्वारा स्वास्थ्य व शैक्षणिक सेवाएं।</p>
+                </div>
+                <button onclick="openModal('welfare')" class="explore-btn w-full py-2.5 rounded-xl bg-[#8B0000] hover:bg-red-800 text-white font-semibold text-sm transition">
+                    विस्तार से देखें →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section id="events" class="bg-amber-50/80 border-y border-amber-200 py-14 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h3 id="ev-heading" class="text-2xl md:text-3xl font-extrabold text-center text-[#0F2C59] mb-8">आगामी सामाजिक कार्यक्रम व महामेळावा</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-5 rounded-2xl shadow border-l-4 border-[#8B0000]">
+                    <span class="text-xs font-bold bg-red-100 text-[#8B0000] px-2.5 py-1 rounded">15 फरवरी</span>
+                    <h4 id="ev1-title" class="font-bold text-lg text-gray-800 mt-3">संत सेवालाल महाराज जयंती महोत्सव</h4>
+                    <p id="ev1-loc" class="text-sm text-gray-600 mt-1"><i class="fa-solid fa-location-dot text-[#8B0000]"></i> पोहरादेवी तीर्थक्षेत्र एवं मुखेड (नांदेड़)</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow border-l-4 border-[#0F2C59]">
+                    <span class="text-xs font-bold bg-blue-100 text-[#0F2C59] px-2.5 py-1 rounded">मार्च</span>
+                    <h4 id="ev2-title" class="font-bold text-lg text-gray-800 mt-3">राज्यस्तरीय वधू-वर परिचय मेळावा</h4>
+                    <p id="ev2-loc" class="text-sm text-gray-600 mt-1"><i class="fa-solid fa-location-dot text-[#0F2C59]"></i> नांदेड़ व यवतमाल संभाग</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow border-l-4 border-amber-500">
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded">जून</span>
+                    <h4 id="ev3-title" class="font-bold text-lg text-gray-800 mt-3">विद्यार्थी गुणगौरव व करियर शिविर</h4>
+                    <p id="ev3-loc" class="text-sm text-gray-600 mt-1"><i class="fa-solid fa-location-dot text-amber-600]"></i> मुखेड, जि. नांदेड़</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- District Directory Section -->
+    <section id="directory" class="max-w-6xl mx-auto px-4 py-14">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+                <h3 id="dir-heading" class="text-2xl md:text-3xl font-extrabold text-[#8B0000]">जिला समाज निर्देशिका (Directory)</h3>
+                <p id="dir-sub" class="text-sm text-gray-600">जिले के अनुसार प्रमुख सामाजिक समन्वयक चुनें</p>
+            </div>
+            <select id="districtFilter" onchange="filterDirectory()" class="border-2 border-[#0F2C59] rounded-xl px-4 py-2.5 font-semibold text-sm bg-white text-[#0F2C59]">
+                <option value="all">सभी जिले (All Districts)</option>
+                <option value="Nanded">नांदेड़ / मुखेड (Nanded / Mukhed)</option>
+                <option value="Washim">वाशिम / पोहरादेवी (Washim)</option>
+                <option value="Yavatmal">यवतमाल (Yavatmal)</option>
+                <option value="Jalgaon">जलगांव (Jalgaon)</option>
+                <option value="Pune">पुणे / मुंबई (Pune / Mumbai)</option>
+            </select>
+        </div>
+
+        <div id="directoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="hero-gradient text-white pt-10 pb-6 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 border-b border-white/20 pb-6">
+            <div>
+                <h4 class="text-xl font-extrabold text-amber-300">बंजारा समाज (Banjara Samaj)</h4>
+                <p id="footer-tag" class="text-xs text-gray-200 mt-1">जय सेवालाल • एक तांडा, एक परिवार, एक प्रगतिशील समाज</p>
+            </div>
+            <div class="text-xs text-amber-200 text-center md:text-right">
+                <p>प्रस्तुति: आर एन बहुउद्देशीय सेवाभावी संस्था, मुखेड (जि. नांदेड़)</p>
+                <p class="mt-1 text-white/80">संपर्क: 9021775163 | rnsmarthub.in</p>
+            </div>
+        </div>
+        <p class="text-center text-xs text-gray-300 mt-5">© 2026 Banjara Samaj - Gor Banjara Community Portal. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Interactive Modal -->
+    <div id="infoModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-400 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-red-100 text-gray-700 hover:text-red-700 font-bold">✕</button>
+            <h3 id="modalTitle" class="text-2xl font-extrabold text-[#8B0000] mb-3"></h3>
+            <div id="modalBody" class="text-sm text-gray-700 space-y-3 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            banjara: {
+                brandTitle: "बंजारा समाज",
+                brandSub: "गोर बंजारा समाज डिजिटल मंच",
+                navHome: "तांडा / होम",
+                navExplore: "विभाग",
+                navEvents: "महामेळावा",
+                navDir: "जिला यादी",
+                heroBadge: "जय सेवालाल • गोर बंजारा विरासत व एकता",
+                heroTitle: "बंजारा समाज डिजिटल पोर्टल",
+                heroDesc: "आपणी संस्कृति, इतिहास, शिक्षण, रोजगार अन समाज एकतारो संगम। हर तांडेन डिजिटल जोड़णेर एक प्रयास।",
+                heroCta1: "समाज विभाग देखो",
+                heroCta2: "ब्याव / वधू-वर नोंदणी",
+                secHeading: "आपणा समाजरा मुख्य स्तंभ",
+                secSub: "पूरी जाणकारी अन नोंदणी सारू कोई भी कार्ड पर क्लिक करो",
+                c1Title: "1. इतिहास अन विरासत",
+                c1Desc: "संत सेवालाल महाराजेर उपदेश, लक्खी शाह बंजारारो योगदान अन पोहरादेवी तीर्थक्षेत्रेर गौरवशाली इतिहास।",
+                c2Title: "2. संस्कृति अन गोरबोली",
+                c2Desc: "पारंपरिक पेहराव (फेटिया-कांचली), तीज पर्व, लेंगी गीत, नाच अन गोरबोली भाषारो जतन।",
+                c3Title: "3. शिक्षण अन करियर",
+                c3Desc: "MahaDBT अन NSP स्कॉलरशिप मार्गदर्शन, MPSC/UPSC परीक्षा तयारी अन कॉलेज प्रवेश मदत।",
+                c4Title: "4. समाज संगठन अन तांडा",
+                c4Desc: "तांडा नायक व्यवस्था, जिला समन्वयक अन समाज एकतार सारू काम करणारे संगठन।",
+                c5Title: "5. वधू-वर परिचय मंच",
+                c5Desc: "गोर बंजारा परिवारों सारू गोत्र (राठौड़, चव्हाण, पवार, जाधव) आधारित सुरक्षित परिचय नोंदणी।",
+                c6Title: "6. सेवाभावी उपक्रम",
+                c6Desc: "आर एन बहुउद्देशीय सेवाभावी संस्था मुखेड अन इतर ट्रस्ट द्वारे आरोग्य व शैक्षणिक सेवा।",
+                exploreBtn: "आगे देखो →",
+                evHeading: "आवणारे समाज कार्यक्रम अन महामेळावा",
+                ev1Title: "संत सेवालाल महाराज जयंती उत्सव",
+                ev1Loc: "पोहरादेवी तीर्थक्षेत्र अन मुखेड (जि. नांदेड़)",
+                ev2Title: "राज्यस्तरीय वधू-वर परिचय मेळावा",
+                ev2Loc: "नांदेड़ अन यवतमाल विभाग",
+                ev3Title: "विद्यार्थी गुणगौरव अन करियर शिबिर",
+                ev3Loc: "मुखेड, जि. नांदेड़",
+                dirHeading: "जिला समाज निर्देशिका (तांडा संपर्क)",
+                dirSub: "जिलारो नाम चुनन प्रमुख समन्वयकोंरो संपर्क देखो",
+                footerTag: "जय सेवालाल • एक तांडा, एक परिवार, एक प्रगतिशील समाज"
+            },
+            hindi: {
+                brandTitle: "बंजारा समाज",
+                brandSub: "Banjara Samaj - Gor Banjara Community",
+                navHome: "तांडा / होम",
+                navExplore: "विभाग",
+                navEvents: "महामेळावा",
+                navDir: "जिला निर्देशिका",
+                heroBadge: "जय सेवालाल • गोर बंजारा विरासत व एकता मंच",
+                heroTitle: "बंजारा समाज डिजिटल पोर्टल",
+                heroDesc: "संस्कृति, इतिहास, शिक्षा, रोजगार और सामाजिक एकता का संगम। हर तांडे को डिजिटल रूप से जोड़ने का एक प्रयास।",
+                heroCta1: "समाज विभाग देखें",
+                heroCta2: "वधू-वर परिचय पंजीकरण",
+                secHeading: "हमारे प्रमुख सामाजिक स्तंभ",
+                secSub: "विस्तृत जानकारी और पंजीकरण के लिए किसी भी कार्ड पर क्लिक करें",
+                c1Title: "1. इतिहास और विरासत",
+                c1Desc: "संत सेवालाल महाराज की शिक्षाएं, लक्खी शाह बंजारा का योगदान और तीर्थक्षेत्र पोहरादेवी का गौरवशाली इतिहास।",
+                c2Title: "2. संस्कृति और गोरबोली",
+                c2Desc: "पारंपरिक पोशाक (फेटिया-कांचली), तीज पर्व, लेंगी गीत, नृत्य और गोरबोली भाषा साहित्य का संरक्षण।",
+                c3Title: "3. शिक्षा और करियर",
+                c3Desc: "MahaDBT व NSP छात्रवृत्ति मार्गदर्शन, MPSC/UPSC स्पर्धा परीक्षा तैयारी और प्रवेश सहायता।",
+                c4Title: "4. समाज संगठन व तांडा",
+                c4Desc: "तांडा नायक व्यवस्था, जिला स्तरीय समन्वयक और सामाजिक एकता के लिए कार्यरत संगठन।",
+                c5Title: "5. वधू-वर परिचय मंच",
+                c5Desc: "बंजारा परिवारों के लिए गोत्र (राठौड़, चव्हाण, पवार, जाधव आदि) आधारित सुरक्षित परिचय पंजीकरण।",
+                c6Title: "6. सेवाभावी उपक्रम",
+                c6Desc: "आर एन बहुउद्देशीय सेवाभावी संस्था मुखेड व अन्य सामाजिक ट्रस्टों द्वारा स्वास्थ्य व शैक्षणिक सेवाएं।",
+                exploreBtn: "विस्तार से देखें →",
+                evHeading: "आगामी सामाजिक कार्यक्रम व महामेळावा",
+                ev1Title: "संत सेवालाल महाराज जयंती महोत्सव",
+                ev1Loc: "पोहरादेवी तीर्थक्षेत्र एवं मुखेड (नांदेड़)",
+                ev2Title: "राज्यस्तरीय वधू-वर परिचय मेळावा",
+                ev2Loc: "नांदेड़ व यवतमाल संभाग",
+                ev3Title: "विद्यार्थी गुणगौरव व करियर शिविर",
+                ev3Loc: "मुखेड, जि. नांदेड़",
+                dirHeading: "जिला समाज निर्देशिका (Directory)",
+                dirSub: "जिले के अनुसार प्रमुख सामाजिक समन्वयक चुनें",
+                footerTag: "जय सेवालाल • एक तांडा, एक परिवार, एक प्रगतिशील समाज"
+            },
+            marathi: {
+                brandTitle: "बंजारा समाज",
+                brandSub: "गोर बंजारा समाज डिजिटल व्यासपीठ",
+                navHome: "तांडा / होम",
+                navExplore: "विभाग",
+                navEvents: "महामेळावा",
+                navDir: "जिल्हा निर्देशिका",
+                heroBadge: "जय सेवालाल • गोर बंजारा वारसा व एकता व्यासपीठ",
+                heroTitle: "बंजारा समाज डिजिटल पोर्टल",
+                heroDesc: "संस्कृती, इतिहास, शिक्षण, रोजगार आणि सामाजिक एकतेचा संगम. प्रत्येक तांड्याला डिजिटल जोडण्याचा एक प्रयत्न.",
+                heroCta1: "समाज विभाग पहा",
+                heroCta2: "वधू-वर परिचय नोंदणी",
+                secHeading: "आमचे प्रमुख सामाजिक स्तंभ",
+                secSub: "सविस्तर माहिती आणि नोंदणीसाठी कोणत्याही कार्डवर क्लिक करा",
+                c1Title: "1. इतिहास आणि वारसा",
+                c1Desc: "संत सेवालाल महाराजांची शिकवण, लक्खी शाह बंजारा यांचे योगदान आणि तीर्थक्षेत्र पोहरादेवीचा गौरवशाली इतिहास.",
+                c2Title: "2. संस्कृती आणि गोरबोली",
+                c2Desc: "पारंपरिक पेहराव (फेटिया-कांचली), तीज सण, लेंगी गीते, नृत्य आणि गोरबोली भाषा साहित्याचे जतन.",
+                c3Title: "3. शिक्षण आणि करिअर",
+                c3Desc: "MahaDBT व NSP शिष्यवृत्ती मार्गदर्शन, MPSC/UPSC स्पर्धा परीक्षा तयारी आणि प्रवेश सहाय्य.",
+                c4Title: "4. समाज संघटना व तांडा",
+                c4Desc: "तांडा नायक व्यवस्था, जिल्हास्तरीय समन्वयक आणि सामाजिक एकतेसाठी कार्यरत संघटना.",
+                c5Title: "5. वधू-वर परिचय मंच",
+                c5Desc: "बंजारा कुटुंबांसाठी गोत्र (राठोड, चव्हाण, पवार, जाधव इ.) आधारित सुरक्षित परिचय नोंदणी.",
+                c6Title: "6. सेवाभावी उपक्रम",
+                c6Desc: "आर एन बहुउद्देशीय सेवाभावी संस्था मुखेड व इतर सामाजिक ट्रस्टमार्फत आरोग्य व शैक्षणिक सेवा.",
+                exploreBtn: "सविस्तर पहा →",
+                evHeading: "आगामी सामाजिक कार्यक्रम व महामेळावा",
+                ev1Title: "संत सेवालाल महाराज जयंती महोत्सव",
+                ev1Loc: "पोहरादेवी तीर्थक्षेत्र आणि मुखेड (नांदेड)",
+                ev2Title: "राज्यस्तरीय वधू-वर परिचय मेळावा",
+                ev2Loc: "नांदेड व यवतमाळ विभाग",
+                ev3Title: "विद्यार्थी गुणगौरव व करिअर शिबिर",
+                ev3Loc: "मुखेड, जि. नांदेड",
+                dirHeading: "जिल्हा समाज निर्देशिका (Directory)",
+                dirSub: "जिल्ह्यानुसार प्रमुख सामाजिक समन्वयक निवडा",
+                footerTag: "जय सेवालाल • एक तांडा, एक कुटुंब, एक प्रगतशील समाज"
+            },
+            english: {
+                brandTitle: "Banjara Samaj",
+                brandSub: "Gor Banjara Community Digital Portal",
+                navHome: "Tanda / Home",
+                navExplore: "Sections",
+                navEvents: "Events",
+                navDir: "Directory",
+                heroBadge: "Jai Sewalal • Gor Banjara Heritage & Unity Platform",
+                heroTitle: "Banjara Samaj Digital Portal",
+                heroDesc: "Uniting culture, history, education, careers, and community welfare. Connecting every Tanda digitally.",
+                heroCta1: "Explore Sections",
+                heroCta2: "Matrimony Registration",
+                secHeading: "Core Pillars of Our Community",
+                secSub: "Click on any card below for detailed resources and registration",
+                c1Title: "1. History & Heritage",
+                c1Desc: "Teachings of Sant Sewalal Maharaj, legacy of Lakhi Shah Banjara, and the sacred history of Pohradevi.",
+                c2Title: "2. Culture & Gorboli",
+                c2Desc: "Traditional attire (Phetiya-Kanchli), Teej festival, Lengi folk songs, dance, and Gorboli language preservation.",
+                c3Title: "3. Education & Career",
+                c3Desc: "MahaDBT & NSP scholarship guidance, MPSC/UPSC competitive exam prep, and college admission support.",
+                c4Title: "4. Tanda & Organization",
+                c4Desc: "Traditional Tanda Naik leadership, district coordinators, and youth organizations working for unity.",
+                c5Title: "5. Matrimony Portal",
+                c5Desc: "Verified, clan-based (Rathod, Chavan, Pawar, Jadhav) matchmaking registration for Banjara families.",
+                c6Title: "6. Social Welfare Initiatives",
+                c6Desc: "Educational and healthcare drives led by RN Bahuuddeshiya Sevabhavi Sanstha Mukhed & partner trusts.",
+                exploreBtn: "Explore More →",
+                evHeading: "Upcoming Community Gatherings & Events",
+                ev1Title: "Sant Sewalal Maharaj Jayanti Mahotsav",
+                ev1Loc: "Pohradevi Kshetra & Mukhed (Dist. Nanded)",
+                ev2Title: "State-Level Matrimony Meet (Melawa)",
+                ev2Loc: "Nanded & Yavatmal Division",
+                ev3Title: "Student Felicitation & Career Guidance Camp",
+                ev3Loc: "Mukhed, Dist. Nanded",
+                dirHeading: "District Community Directory",
+                dirSub: "Filter coordinators and Tanda representatives by district",
+                footerTag: "Jai Sewalal • One Tanda, One Family, One Progressive Community"
+            }
+        };
+
+        const directoryData = [
+            { district: "Nanded", name: "श्री. आर. एन. चव्हाण (Mr. R. N. Chavan)", role: "शैक्षणिक व सामाजिक समन्वयक (मुखेड)", phone: "9021775163" },
+            { district: "Washim", name: "पोहरादेवी तीर्थक्षेत्र समन्वय समिती", role: "धार्मिक व सांस्कृतिक केंद्र (मानोरा)", phone: "07253-264100" },
+            { district: "Yavatmal", name: "गोर बंजारा युवा परिषद यवतमाल", role: "जिला संपर्क व करियर मार्गदर्शन", phone: "98230-00112" },
+            { district: "Jalgaon", name: "खानदेश बंजारा समाज महासंघ", role: "सामाजिक संगठन (पाचोरा / चाळीसगाव)", phone: "94227-00334" },
+            { district: "Pune", name: "पुणे बंजारा कर्मचारी व विद्यार्थी मंडळ", role: "स्पर्धा परीक्षा व वसतिगृह सहाय्य", phone: "97650-00556" }
+        ];
+
+        function setLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + lang).classList.add('active');
+
+            const t = translations[lang];
+            document.getElementById('brand-title').innerText = t.brandTitle;
+            document.getElementById('brand-sub').innerText = t.brandSub;
+            document.getElementById('nav-home').innerText = t.navHome;
+            document.getElementById('nav-explore').innerText = t.navExplore;
+            document.getElementById('nav-events').innerText = t.navEvents;
+            document.getElementById('nav-dir').innerText = t.navDir;
+            document.getElementById('hero-badge').innerText = t.heroBadge;
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-desc').innerText = t.heroDesc;
+            document.querySelector('#hero-cta1 span').innerText = t.heroCta1;
+            document.querySelector('#hero-cta2 span').innerText = t.heroCta2;
+            document.getElementById('sec-heading').innerText = t.secHeading;
+            document.getElementById('sec-sub').innerText = t.secSub;
+            document.getElementById('c1-title').innerText = t.c1Title;
+            document.getElementById('c1-desc').innerText = t.c1Desc;
+            document.getElementById('c2-title').innerText = t.c2Title;
+            document.getElementById('c2-desc').innerText = t.c2Desc;
+            document.getElementById('c3-title').innerText = t.c3Title;
+            document.getElementById('c3-desc').innerText = t.c3Desc;
+            document.getElementById('c4-title').innerText = t.c4Title;
+            document.getElementById('c4-desc').innerText = t.c4Desc;
+            document.getElementById('c5-title').innerText = t.c5Title;
+            document.getElementById('c5-desc').innerText = t.c5Desc;
+            document.getElementById('c6-title').innerText = t.c6Title;
+            document.getElementById('c6-desc').innerText = t.c6Desc;
+            document.getElementById('ev-heading').innerText = t.evHeading;
+            document.getElementById('ev1-title').innerText = t.ev1Title;
+            document.getElementById('ev1-loc').innerHTML = `<i class="fa-solid fa-location-dot text-[#8B0000]"></i> ${t.ev1Loc}`;
+            document.getElementById('ev2-title').innerText = t.ev2Title;
+            document.getElementById('ev2-loc').innerHTML = `<i class="fa-solid fa-location-dot text-[#0F2C59]"></i> ${t.ev2Loc}`;
+            document.getElementById('ev3-title').innerText = t.ev3Title;
+            document.getElementById('ev3-loc').innerHTML = `<i class="fa-solid fa-location-dot text-amber-600"></i> ${t.ev3Loc}`;
+            document.getElementById('dir-heading').innerText = t.dirHeading;
+            document.getElementById('dir-sub').innerText = t.dirSub;
+            document.getElementById('footer-tag').innerText = t.footerTag;
+        }
+
+        function filterDirectory() {
+            const val = document.getElementById('districtFilter').value;
+            const grid = document.getElementById('directoryGrid');
+            const items = val === 'all' ? directoryData : directoryData.filter(d => d.district === val);
+            grid.innerHTML = items.map(item => `
+                <div class="bg-white p-5 rounded-2xl shadow-md border border-amber-200 hover:border-[#8B0000] transition">
+                    <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">${item.district}</span>
+                    <h4 class="font-bold text-base text-[#0F2C59] mt-2">${item.name}</h4>
+                    <p class="text-xs text-gray-600 mt-1">${item.role}</p>
+                    <p class="text-sm font-bold text-[#8B0000] mt-3"><i class="fa-solid fa-phone"></i> ${item.phone}</p>
+                </div>
+            `).join('');
+        }
+
+        function openModal(type) {
+            const modal = document.getElementById('infoModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+
+            const contentMap = {
+                history: {
+                    t: "गोर बंजारा इतिहास व संत सेवालाल महाराज",
+                    b: `<p><strong>संत श्री सेवालाल महाराज (1739 - 1806):</strong> बंजारा समाज के आराध्य देव व महान समाज सुधारक। आपने सत्य, अहिंसा, प्रकृति संरक्षण और नशामुक्ति का संदेश दिया।</p>
+                        <p><strong>पोहरादेवी (वाशिम):</strong> बंजारा समाज की काशी के रूप में प्रसिद्ध पवित्र तीर्थक्षेत्र।</p>
+                        <p><strong>लक्खी शाह बंजारा:</strong> महान व्यापारी व राष्ट्रभक्त, जिन्होंने सिख इतिहास और भारतीय व्यापार में अमूल्य योगदान दिया।</p>`
+                },
+                culture: {
+                    t: "बंजारा संस्कृति, पोशाक व गोरबोली",
+                    b: `<p><strong>पारंपरिक वेशभूषा:</strong> महिलाओं का रंग-बिरंगा <em>फेटिया (घाघरा), कांचली (चोली), घुघरी</em> और हाथीदांत/चांदी के आभूषण विश्व प्रसिद्ध हैं।</p>
+                        <p><strong>तीज पर्व:</strong> श्रावण मास में मनाया जाने वाला सबसे प्रमुख लोकपर्व, जिसमें कुंवारी कन्याएं अंकुरित गेहूं (तीज) की पूजा करती हैं और लेंगी गीत गाती हैं।</p>`
+                },
+                education: {
+                    t: "शिक्षा व छात्रवृत्ति सहायता केंद्र",
+                    b: `<ul class="list-disc pl-5 space-y-2">
+                            <li><strong>MahaDBT Scholarship:</strong> VJNT (विमुक्त जाति) प्रवर्ग के छात्रों के लिए पोस्ट-मैट्रिक स्कॉलरशिप व निर्वाह भत्ता मार्गदर्शन।</li>
+                            <li><strong>व्यावसायिक पाठ्यक्रम:</strong> Nursing (GNM, B.Sc), Pharmacy (D.Pharm, B.Pharm), B.A., B.Com, B.Sc प्रवेश सहायता।</li>
+                            <li><strong>संपर्क (मुखेड):</strong> श्री. आर. एन. चव्हाण (9021775163) | rnsmarthub.in</li>
+                        </ul>`
+                },
+                matrimony: {
+                    t: "वधू-वर परिचय पंजीकरण फॉर्म",
+                    b: `<form onsubmit="event.preventDefault(); alert('आपका विवरण सफलतापूर्वक दर्ज कर लिया गया है!'); closeModal();" class="space-y-3">
+                            <input type="text" required placeholder="पूरा नाम (Full Name)" class="w-full border rounded-lg px-3 py-2">
+                            <select class="w-full border rounded-lg px-3 py-2">
+                                <option>गोत्र चुनें (Select Gotra)</option>
+                                <option>राठौड़ (Rathod)</option>
+                                <option>चव्हाण (Chavan)</option>
+                                <option>पवार (Pawar)</option>
+                                <option>जाधव (Jadhav)</option>
+                                <option>वाघमारे / अन्य</option>
+                            </select>
+                            <input type="text" required placeholder="शिक्षा व नौकरी (Education & Job)" class="w-full border rounded-lg px-3 py-2">
+                            <input type="tel" required placeholder="मोबाइल नंबर (WhatsApp)" class="w-full border rounded-lg px-3 py-2">
+                            <button type="submit" class="w-full gold-btn py-2.5 rounded-xl">जानकारी जमा करें</button>
+                        </form>`
+                },
+                welfare: {
+                    t: "आर एन बहुउद्देशीय सेवाभावी संस्था, मुखेड",
+                    b: `<p>ग्रामीण और तांडा क्षेत्रों के विद्यार्थियों व नागरिकों के सर्वांगीण विकास हेतु समर्पित उपक्रम:</p>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>निःशुल्क शैक्षणिक व स्कॉलरशिप मार्गदर्शन शिविर</li>
+                            <li>करियर काउंसलिंग एवं स्पर्धा परीक्षा साहित्य वितरण</li>
+                            <li>सामाजिक व सांस्कृतिक एकता कार्यक्रम</li>
+                        </ul>`
+                }
+            };
+
+            title.innerText = contentMap[type].t;
+            body.innerHTML = contentMap[type].b;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialize
+        filterDirectory();
+    </script>
+</body>
+</html>
